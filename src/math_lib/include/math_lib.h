@@ -69,4 +69,7 @@ namespace MathLib
 
     // Function to search GCD
     int GCD(int a, int b);
+
+    // Function to calculate factorial
+    unsigned long long factorial(int n);
 }

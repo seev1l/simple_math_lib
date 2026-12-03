@@ -42,5 +42,19 @@ namespace MathLib
 		if (b == 0) return a;
 		return GCD(b, a % b);
 	}
+    unsigned long long factorial(int n)
+    {
+        if (n < 0)
+            throw std::invalid_argument("Factorial is not defined for negative numbers.");
+        if (n > 20)
+            throw std::overflow_error("Factorial result does not fit into unsigned long long.");
+
+        unsigned long long result = 1;
+        for (int i = 2; i <= n; i++)
+        {
+            result *= i;
+        }
+        return result;
+    }
 }
 

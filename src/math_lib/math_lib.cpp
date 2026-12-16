@@ -56,5 +56,11 @@ namespace MathLib
         }
         return result;
     }
+	double thirdAngle(double a, double b)
+    {
+        if (a <= 0 || b <= 0 || a + b >= 180)
+            throw std::invalid_argument("Invalid angles of a triangle.");
+        return 180.0 - a - b;
+    }
 }
 

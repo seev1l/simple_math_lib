@@ -77,18 +77,17 @@ TEST_F(MathLibTestFixture, GreatestCommonDivider)
 {
     EXPECT_EQ(MathLib::GCD(10, 6), 2);
 }
-TEST_F(MathLibTestFixture, Factorial)
+TEST_F(MathLibTestFixture, ThirdAngle)
 {
-    EXPECT_EQ(MathLib::factorial(0), 1ULL);
-    EXPECT_EQ(MathLib::factorial(1), 1ULL);
-    EXPECT_EQ(MathLib::factorial(5), 120ULL);
-    EXPECT_EQ(MathLib::factorial(10), 3628800ULL);
-    EXPECT_EQ(MathLib::factorial(20), 2432902008176640000ULL);
-    EXPECT_NE(MathLib::factorial(5), 121ULL);
+    EXPECT_TRUE(MathLib::isEqual(MathLib::thirdAngle(60, 60), 60));
+    EXPECT_TRUE(MathLib::isEqual(MathLib::thirdAngle(90, 45), 45));
+    EXPECT_TRUE(MathLib::isEqual(MathLib::thirdAngle(30.5, 60.5), 89));
 }
 
-TEST_F(MathLibTestFixture, FactorialInvalidInput)
+TEST_F(MathLibTestFixture, ThirdAngleInvalidInput)
 {
-    EXPECT_THROW(MathLib::factorial(-1), std::invalid_argument);
-    EXPECT_THROW(MathLib::factorial(21), std::overflow_error);
+    EXPECT_THROW(MathLib::thirdAngle(90, 90), std::invalid_argument);
+    EXPECT_THROW(MathLib::thirdAngle(100, 80), std::invalid_argument);
+    EXPECT_THROW(MathLib::thirdAngle(-10, 50), std::invalid_argument);
+    EXPECT_THROW(MathLib::thirdAngle(0, 50), std::invalid_argument);
 }

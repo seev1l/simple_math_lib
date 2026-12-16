@@ -30,8 +30,9 @@ jobs:
             cmake --build build
             if [ -z "$(find build -name "*.o")" ]; then
               mkdir -p build/obj
+              INCLUDES=$(find . -maxdepth 4 -not -path "*/.*" -not -path "./build*" \( -name "*.h" -o -name "*.hpp" \) -exec dirname {} \; | sort -u | sed "s/^/-I/" | tr "\n" " ")
               for f in $(find src -name "*.cpp"); do
-                g++ -std=c++20 -Isrc -Isrc/math_lib -c "$f" -o "build/obj/$(basename "$f").o"
+                g++ -std=c++20 $INCLUDES -c "$f" -o "build/obj/$(basename "$f").o"
               done
             fi
           '

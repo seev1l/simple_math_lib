@@ -92,3 +92,17 @@ TEST_F(MathLibTestFixture, FactorialInvalidInput)
     EXPECT_THROW(MathLib::factorial(-1), std::invalid_argument);
     EXPECT_THROW(MathLib::factorial(21), std::overflow_error);
 }
+TEST_F(MathLibTestFixture, ThirdAngle)
+{
+    EXPECT_TRUE(MathLib::isEqual(MathLib::thirdAngle(60, 60), 60));
+    EXPECT_TRUE(MathLib::isEqual(MathLib::thirdAngle(90, 45), 45));
+    EXPECT_TRUE(MathLib::isEqual(MathLib::thirdAngle(30.5, 60.5), 89));
+}
+
+TEST_F(MathLibTestFixture, ThirdAngleInvalidInput)
+{
+    EXPECT_THROW(MathLib::thirdAngle(90, 90), std::invalid_argument);
+    EXPECT_THROW(MathLib::thirdAngle(100, 80), std::invalid_argument);
+    EXPECT_THROW(MathLib::thirdAngle(-10, 50), std::invalid_argument);
+    EXPECT_THROW(MathLib::thirdAngle(0, 50), std::invalid_argument);
+}

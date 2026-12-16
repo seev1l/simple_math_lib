@@ -26,7 +26,7 @@ jobs:
       - name: Build with Build Wrapper
         run: |
           cmake -B build -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -S .
-          build-wrapper-linux-x86-64 --capture-mode exec --out-dir bw-output bash -c '
+          build-wrapper-linux-x86-64 --out-dir bw-output --capture-mode exec bash -c '
             cmake --build build
             if [ -z "$(find build -name "*.o")" ]; then
               mkdir -p build/obj
